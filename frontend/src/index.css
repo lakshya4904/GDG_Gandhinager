@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Rajdhani:wght@500;700&display=swap');
+
+:root {
+  --bg-primary: #080c16;
+  --bg-secondary: #101626;
+  --bg-tertiary: #172138;
+  
+  --accent-cyan: #00f0ff;
+  --accent-pink: #ff007f;
+  --accent-gold: #ffd700;
+  
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  
+  --glass-bg: rgba(16, 22, 38, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-glow-cyan: 0 0 15px rgba(0, 240, 255, 0.25);
+  --glass-glow-pink: 0 0 15px rgba(255, 0, 127, 0.25);
+  --glass-glow-gold: 0 0 20px rgba(255, 215, 0, 0.3);
+  
+  font-family: 'Outfit', sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Cyberpunk grid background */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Titles */
+h1, h2, h3, .brand-font {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Vibrant Neon Buttons */
+.btn-neon {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+
+.btn-neon-cyan {
+  background: var(--accent-cyan);
+  color: #000;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+}
+
+.btn-neon-cyan:hover {
+  background: #fff;
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.8);
+  transform: translateY(-2px);
+}
+
+.btn-neon-pink {
+  background: var(--accent-pink);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+}
+
+.btn-neon-pink:hover {
+  background: #fff;
+  color: var(--accent-pink);
+  box-shadow: 0 0 25px rgba(255, 0, 127, 0.8);
+  transform: translateY(-2px);
+}
+
+.btn-neon-gold {
+  background: var(--accent-gold);
+  color: #000;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+}
+
+.btn-neon-gold:hover {
+  background: #fff;
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+  transform: translateY(-2px);
+}
+
+.btn-neon:disabled {
+  background: #27354f;
+  color: #64748b;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Animations */
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  10% { transform: rotate(-5deg) scale(1.05); }
+  20% { transform: rotate(5deg) scale(1.05); }
+  30% { transform: rotate(-5deg) scale(1.05); }
+  40% { transform: rotate(5deg) scale(1.05); }
+  50% { transform: rotate(-3deg) scale(1.05); }
+  60% { transform: rotate(3deg) scale(1.05); }
+  70% { transform: rotate(-1deg) scale(1.05); }
+  80% { transform: rotate(1deg) scale(1.05); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(0, 240, 255, 0.3)); }
+  50% { filter: drop-shadow(0 0 20px rgba(0, 240, 255, 0.8)); }
+}
+
+@keyframes bg-rotate {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-shake {
+  animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Golden Gradients for Level Up */
+.gold-glow-text {
+  background: linear-gradient(to right, #ffe259, #ffa751);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.3));
+}
+
+/* Badge colors */
+.badge-rookie { background: #64748b; color: #fff; }
+.badge-pro { background: #3b82f6; color: #fff; }
+.badge-elite { background: #8b5cf6; color: #fff; }
+.badge-savage { background: #ec4899; color: #fff; }
+.badge-god-tier {
+  background: linear-gradient(45deg, #f59e0b, #ef4444, #8b5cf6);
+  background-size: 200% 200%;
+  animation: bg-rotate 3s ease infinite;
+  color: #fff;
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
+  font-weight: 800;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+}
